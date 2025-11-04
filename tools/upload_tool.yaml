@@ -1,0 +1,193 @@
+# where: knowledgebase_update/tools/upload_tool.yaml
+# what: Tool schema for file-based document ingestion into the Dify knowledge base.
+# why: Enable create-by-file and update-by-file workflows alongside the text-based tool.
+
+identity:
+  name: upload
+  author: r3-yamauchi
+  label:
+    en_US: Upload Document
+    ja_JP: ドキュメントをアップロード
+    zh_Hans: 上传文档
+description:
+  human:
+    en_US: Upload a file to Dify's knowledge base, updating an existing document when names match
+    ja_JP: ファイルをナレッジベースへ登録し、同名ドキュメントが存在する場合は差し替えます
+    zh_Hans: 将文件上传到知识库，如果存在同名文档则会覆盖更新
+  llm: Upload a file to Dify's knowledge base and update the document when it already exists
+parameters:
+  - name: dataset_id
+    type: string
+    required: true
+    label:
+      en_US: Dataset ID
+      ja_JP: データセットID
+      zh_Hans: 数据集 ID
+    human_description:
+      en_US: which dataset you want to add to
+      ja_JP: 追加先のデータセット
+      zh_Hans: 你想要添加到哪个数据集
+    llm_description: which dataset you want to add to
+    form: llm
+  - name: document_id
+    type: string
+    required: false
+    label:
+      en_US: Document ID
+      ja_JP: ドキュメントID
+      zh_Hans: 文档 ID
+    human_description:
+      en_US: existing document identifier to update directly; the tool validates it before sending the request
+      ja_JP: 既存ドキュメントを直接更新するためのID。リクエスト前に存在確認を行います
+      zh_Hans: 直接更新的既有文档 ID，发送请求前会先验证是否存在
+    llm_description: existing document identifier to update directly
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: Document Name
+      ja_JP: ドキュメント名
+      zh_Hans: 文档名称
+    human_description:
+      en_US: Document name applied when creating or updating; falls back to the uploaded filename when omitted
+      ja_JP: ドキュメントの登録・更新に利用する名称。省略時はアップロードファイル名を自動使用します
+      zh_Hans: 在创建或更新时使用的文档名称；若省略则自动使用上传文件名
+    llm_description: document name used for UPSERT when document_id is not provided; falls back to the uploaded filename when omitted
+    form: llm
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File
+      ja_JP: ファイル
+      zh_Hans: 文件
+    human_description:
+      en_US: the file you want to upload to the knowledge base
+      ja_JP: ナレッジベースへ登録したいファイル
+      zh_Hans: 你想要上传到知识库的文件
+    llm_description: the file you want to upload to the knowledge base
+    form: llm
+  - name: indexing_technique
+    type: select
+    required: true
+    label:
+      en_US: Index Method
+      ja_JP: インデックス方式
+      zh_Hans: 索引方式
+    default: high_quality
+    options:
+      - value: high_quality
+        label:
+          en_US: High Quality
+          ja_JP: 高品質
+          zh_Hans: 高质量
+      - value: economy
+        label:
+          en_US: Economy
+          ja_JP: エコノミー
+          zh_Hans: 经济
+    human_description:
+      en_US: the indexing technique you want to use
+      ja_JP: 使用したいインデックス方式
+      zh_Hans: 你想要使用的索引方式
+    form: form
+  - name: doc_form
+    type: select
+    required: false
+    label:
+      en_US: Chunk Method
+      ja_JP: チャンク方式
+      zh_Hans: 分段方式
+    options:
+      - value: text_model
+        label:
+          en_US: General
+          ja_JP: 一般
+          zh_Hans: 通用
+      - value: hierarchical_model
+        label:
+          en_US: Parent-child
+          ja_JP: 親子分割
+          zh_Hans: 父子分段
+      - value: qa_model
+        label:
+          en_US: Q&A
+          ja_JP: Q&A分割
+          zh_Hans: Q&A分段
+    human_description:
+      en_US: the chunk settings
+      ja_JP: チャンク設定
+      zh_Hans: 分段方式
+    form: form
+  - name: doc_language
+    type: select
+    required: false
+    label:
+      en_US: Document Language
+      ja_JP: ドキュメントの言語
+      zh_Hans: 文档语言
+    options:
+      - value: English
+        label:
+          en_US: English
+          ja_JP: 英語
+          zh_Hans: 英语
+      - value: Japanese
+        label:
+          en_US: Japanese
+          ja_JP: 日本語
+          zh_Hans: 日语
+      - value: Chinese
+        label:
+          en_US: Chinese
+          ja_JP: 中国語
+          zh_Hans: 中文
+    human_description:
+      en_US: only for Q&A Chunk Method
+      ja_JP: Q&Aチャンク方式でのみ利用
+      zh_Hans: 仅适用于 Q&A 分段方式
+    form: form
+  - name: process_rule
+    type: string
+    default: '{"mode": "automatic"}'
+    required: true
+    label:
+      en_US: Process Rule
+      ja_JP: 処理ルール
+      zh_Hans: 处理规则
+    human_description:
+      en_US: |
+        Must be a valid JSON string, See plugin detail page for more details
+      ja_JP: |
+        有効なJSON文字列を指定してください。詳細はプラグイン詳細ページを参照してください。
+      zh_Hans: |
+        必须是一个有效的 JSON 字符串，请参考插件详情页获取更多信息
+    form: form
+  - name: timeout_seconds
+    type: number
+    required: false
+    label:
+      en_US: Timeout (seconds)
+      ja_JP: タイムアウト（秒）
+      zh_Hans: 超时时间（秒）
+    human_description:
+      en_US: Optional per-tool timeout; falls back to the provider value when blank
+      ja_JP: ツールごとの任意タイムアウト。未指定時はプロバイダー設定を使用します
+      zh_Hans: 工具级别的可选超时时间；留空时使用提供者设置
+    form: form
+  - name: retry_attempts
+    type: number
+    required: false
+    label:
+      en_US: Retry Attempts
+      ja_JP: 再試行回数
+      zh_Hans: 重试次数
+    human_description:
+      en_US: Optional retries for network errors or 5xx responses; defaults to provider
+      ja_JP: ネットワークエラーや 5xx 応答に対する任意の再試行回数。未指定時はプロバイダー設定が適用されます
+      zh_Hans: 针对网络错误或 5xx 响应的可选重试次数；默认为提供者设置
+    form: form
+extra:
+  python:
+    source: tools/upload_tool.py

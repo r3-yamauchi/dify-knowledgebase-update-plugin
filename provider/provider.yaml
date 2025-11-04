@@ -1,0 +1,84 @@
+# where: knowledgebase_update/provider/provider.yaml
+# what: Registers knowledge tools for text and file ingestion with the Dify runtime.
+# why: Expose both document creation paths so workflows can choose between text and file modes.
+
+identity:
+  author: r3-yamauchi
+  name: knowledgebase_update
+  label:
+    en_US: knowledgebase_update
+    ja_JP: knowledgebase_update
+    zh_Hans: knowledgebase_update
+  description:
+    en_US: Add the content produced by dify's workflow to its knowledge base
+    ja_JP: Difyのワークフローで生成されたコンテンツをナレッジベースへ追加します
+    zh_Hans: 将dify的工作流生成的内容直接添加至其知识库
+  icon: icon.svg
+tools:
+  - tools/update_tool.yaml
+  - tools/upload_tool.yaml
+extra:
+  python:
+    source: provider/provider.py
+credentials_for_provider:
+  api_uri:
+    help:
+      en_US: For example `https://api.dify.ai/v1`
+      ja_JP: 例 `https://api.dify.ai/v1`
+      zh_Hans: 例如 `https://api.dify.ai/v1`
+    label:
+      en_US: API URI
+      ja_JP: API URI
+      zh_Hans: API 服务器地址
+    placeholder:
+      en_US: Please enter the API URI
+      ja_JP: API URI を入力してください
+      zh_Hans: 请输入API URI
+    default: https://api.dify.ai/v1
+    required: true
+    type: text-input
+  api_secret:
+    help:
+      en_US: Use a key with dataset read/write permission so validation and updates succeed
+      ja_JP: 検証と更新が成功するよう、データセットの読取/書込権限を持つキーを設定してください
+      zh_Hans: 请使用具有数据集读写权限的密钥，确保验证与更新成功
+    label:
+      en_US: API Secret
+      ja_JP: APIシークレット
+      zh_Hans: API 密钥
+    placeholder:
+      en_US: Please enter the API secret key for updating the knowledge base
+      ja_JP: ナレッジベース更新用の API シークレットキーを入力してください
+      zh_Hans: 请输入用于更新知识库的 API 密钥
+    required: true
+    type: secret-input
+  timeout_seconds:
+    help:
+      en_US: Optional request timeout in seconds (defaults to 30)
+      ja_JP: 任意のリクエストタイムアウト秒数（既定値 30）
+      zh_Hans: 可选的请求超时时间（秒），默认 30
+    label:
+      en_US: Timeout (seconds)
+      ja_JP: タイムアウト（秒）
+      zh_Hans: 超时时间（秒）
+    placeholder:
+      en_US: Leave blank to use 30 seconds
+      ja_JP: 空欄の場合は 30 秒が適用されます
+      zh_Hans: 留空则使用 30 秒
+    required: false
+    type: text-input
+  retry_attempts:
+    help:
+      en_US: Number of retry attempts for network errors or 5xx responses (defaults to 0)
+      ja_JP: ネットワークエラーや 5xx 応答時の再試行回数（既定値 0）
+      zh_Hans: 网络错误或 5xx 响应时的重试次数（默认 0）
+    label:
+      en_US: Retry Attempts
+      ja_JP: 再試行回数
+      zh_Hans: 重试次数
+    placeholder:
+      en_US: Leave blank to disable retries
+      ja_JP: 空欄で再試行を無効化
+      zh_Hans: 留空表示不启用重试
+    required: false
+    type: text-input

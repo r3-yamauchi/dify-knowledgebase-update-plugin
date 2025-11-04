@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: r3-yamauchi
+name: knowledgebase_update
+label:
+  en_US: File Upload to Knowledge Base
+  ja_JP: ナレッジ更新プラグイン
+  zh_Hans: 文件上传到知识库
+  pt_BR: Upload de Arquivo para Base de Conhecimento
+description:
+  en_US: Upload various file types (PDF, TXT, DOCX, Markdown, etc.) directly to Dify's knowledge base via API
+  ja_JP: ワークフロー内でコンテンツ(PDF,TXT,DOCX,Markdown等)をDifyのナレッジベースへ直接登録します。
+  zh_Hans: 通过API将各种文件类型(PDF,TXT,DOCX,Markdown等)直接上传到Dify知识库
+  pt_BR: Faça upload de vários tipos de arquivos (PDF, TXT, DOCX, Markdown, etc.) diretamente para a base de conhecimento do Dify via API
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/provider.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2025-11-04T00:00:00.000000000+09:00
+privacy: PRIVACY.md
+repo: https://github.com/r3-yamauchi/dify-knowledgebase-update-plugin
+verified: false
